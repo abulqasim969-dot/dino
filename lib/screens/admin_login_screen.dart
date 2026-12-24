@@ -9,8 +9,9 @@ class AdminLoginScreen extends StatefulWidget {
 }
 
 class _AdminLoginScreenState extends State<AdminLoginScreen> {
-  static const String _validUser = 'admin';
-  static const String _validPass = '123456';
+  // نیا یوزر نیم اور پاس ورڈ یہیں سے بدلتا ہے
+  static const String _validUser = 'Abdullah';
+  static const String _validPass = 'Hilal064\$';
 
   final _userCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
@@ -24,7 +25,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
   }
 
   void _login() {
-    if (_userCtrl.text.trim() != _validUser || _passCtrl.text.trim() != _validPass) {
+    if (_userCtrl.text.trim() != _validUser || _passCtrl.text != _validPass) {
       setState(() => _error = 'Invalid Admin ID or Password!');
       return;
     }
@@ -47,7 +48,10 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                 children: [
                   const Icon(Icons.verified_user, size: 58, color: AppData.navy),
                   const SizedBox(height: 12),
-                  const Text('Protected Admin Access', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppData.navy)),
+                  const Text(
+                    'Protected Admin Access',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppData.navy),
+                  ),
                   const SizedBox(height: 16),
                   TextField(
                     controller: _userCtrl,
@@ -67,7 +71,10 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton(
-                      style: FilledButton.styleFrom(backgroundColor: AppData.navy, foregroundColor: AppData.yellow),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppData.navy,
+                        foregroundColor: AppData.yellow,
+                      ),
                       onPressed: _login,
                       child: const Text('Login', style: TextStyle(fontWeight: FontWeight.bold)),
                     ),
