@@ -30,6 +30,22 @@ jobs:
             flutter create --project-name dino --platforms=android --org com.hunarmand.pakistan .
           fi
 
+      - name: Set app display name
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ]; then
+            python3 -c '
+          import pathlib, re
+          p = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text(encoding="utf-8")
+          if "android:label=" in s:
+              s = re.sub(r"android:label=\"[^\"]*\"", "android:label=\"ہنر مند پاکستان\"", s, count=1)
+          else:
+              s = s.replace("<application", "<application android:label=\"ہنر مند پاکستان\"", 1)
+          p.write_text(s, encoding="utf-8")
+          '
+          fi
+
       - name: Fix Gradle wrapper for Java 17
         run: |
           if [ -f "android/gradle/wrapper/gradle-wrapper.properties" ]; then
